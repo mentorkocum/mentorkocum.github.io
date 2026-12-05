@@ -7,14 +7,18 @@
 <meta name="description" content="Mentiy uygulamasını telefonuna indir: Google Play ve App Store.">
 <link rel="icon" href="simge.png">
 <link rel="stylesheet" href="ortak.css">
+<link rel="canonical" href="https://mentiy.com/indir">
 <script>
-  // Föy kapağındaki QR buraya gelir (https://mentorkocum.github.io/indir). Mağaza bağlantıları yayından sonra
-  // aşağıya yazılır; bağlantı doluysa telefon türüne göre doğrudan mağazaya gidilir, boşsa bu sayfa görünür.
+  // Föy kapağındaki QR buraya gelir (eski föyler mentorkocum.com/indir, yeniler mentiy.com/indir). Telefon türüne göre
+  // doğrudan mağazaya gidilir; bilgisayarda bu sayfa görünür.
+  // 5.12: asıl adres mentiy.com/indir (mentiy-web Worker telefonları mağazaya yollar, bilgisayara bu dosyayı verir).
+  // mentorkocum.com'da açılırsa oraya geçer.
   var PLAY = 'https://play.google.com/store/apps/details?id=com.mentorkoc.app';
   var APPSTORE = 'https://apps.apple.com/tr/app/id6824010940';
   (function () {
     var ua = navigator.userAgent || '';
-    if (/android/i.test(ua) && PLAY) location.replace(PLAY);
+    if (/mentorkocum\.com$/.test(location.hostname)) location.replace('https://mentiy.com/indir');
+    else if (/android/i.test(ua) && PLAY) location.replace(PLAY);
     else if (/iphone|ipad|ipod/i.test(ua) && APPSTORE) location.replace(APPSTORE);
   })();
 </script>
@@ -43,9 +47,9 @@
 </script>
 
 <h2>Destek</h2>
-<p>Soru ve öneriler için: <a href="mailto:destek@mentorkocum.com">destek@mentorkocum.com</a>.</p>
+<p>Soru ve öneriler için: <a href="mailto:iletisim@mentiy.com">iletisim@mentiy.com</a>.</p>
 
-<footer>Mentiy · <a href="index.html">Ana sayfa</a> · <a href="gizlilik.html">Gizlilik</a></footer>
+<footer>Mentiy · <a href="/">Ana sayfa</a> · <a href="/gizlilik">Gizlilik</a></footer>
 </main>
 </body>
 </html>
