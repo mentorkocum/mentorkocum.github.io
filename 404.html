@@ -10,19 +10,19 @@
 <link rel="stylesheet" href="/ortak.css">
 <script>
   // Davet linki: mentorkocum.com/<KOD> (6 karakter). GitHub Pages olmayan yolu bu sayfaya düşürür; yoldaki kod
-  // okunur. Android → Play (kod referrer parametresinde gider, uygulama üyelikte kendiliğinden doldurur);
-  // iPhone → App Store (kod elle yazılır, sayfada gösterilir); masaüstü → iki düğme. Mağaza bağlantıları yayına kadar
-  // boş: o zaman /indir sayfasına gidilir. Kod olmayan yollar da indir sayfasına gider.
-  var PLAY = '';     // ör. https://play.google.com/store/apps/details?id=com.mentorkoc.app
-  var APPSTORE = ''; // ör. https://apps.apple.com/tr/app/id0000000000
+  // okunur. Android → doğrudan Play (kod referrer parametresinde gider, uygulama üyelikte kendiliğinden doldurur).
+  // iPhone ve bilgisayar bu sayfada kalır: kod görünür, mağaza düğmeleri altında (iPhone'da kod elle yazılır;
+  // doğrudan App Store'a atılsa kodu hiç görmezdi). Kod olmayan yollar mentiy.com/indir'e gider.
+  // 5.12 (kullanıcı "Evet, ekle"): mağaza bağlantıları kondu (önceden boştu, sayfa "Uygulama yakında" diyordu).
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.mentorkoc.app';
+  var APPSTORE = 'https://apps.apple.com/tr/app/id6824010940';
   var yol = location.pathname.replace(/^\/+|\/+$/g, '').toUpperCase();
   var KOD = /^[2-9A-HJKMNP-Z]{6}$/.test(yol) ? yol : '';
   var playLinki = PLAY ? PLAY + '&referrer=' + encodeURIComponent(KOD) : '';
   (function () {
     var ua = navigator.userAgent || '';
-    if (!KOD) { location.replace('/indir.html'); return; }
+    if (!KOD) { location.replace('https://mentiy.com/indir'); return; }
     if (/android/i.test(ua) && playLinki) location.replace(playLinki);
-    else if (/iphone|ipad|ipod/i.test(ua) && APPSTORE) location.replace(APPSTORE);
   })();
 </script>
 </head>
